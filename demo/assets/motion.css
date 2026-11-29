@@ -1,0 +1,153 @@
+/* =====================================================================
+   motion.css: calm, purposeful micro-animations for product websites.
+   Part of the /motion skill. Plain CSS, no build step, no dependencies.
+
+   Rules this file encodes:
+   - Motion explains a change or invites a tap. Nothing moves "just because".
+   - Entrances use ease-out, state changes use ease-in-out,
+     only small confirmations get the spring.
+   - Only transform, opacity, clip-path and colour animate (no layout thrash).
+   - Every loop switches off under prefers-reduced-motion.
+   ===================================================================== */
+
+:root{
+  /* easing */
+  --m-ease-out:    cubic-bezier(.22,1,.36,1);   /* entrances, reveals, counters */
+  --m-ease-in-out: cubic-bezier(.65,0,.35,1);   /* tabs, thumbs, state changes */
+  --m-ease-spring: cubic-bezier(.34,1.56,.64,1);/* toasts, toggles, needles */
+  /* durations */
+  --m-d1:120ms;  /* press feedback */
+  --m-d2:200ms;  /* hover colour */
+  --m-d3:320ms;  /* chips, toggles */
+  --m-d4:520ms;  /* tabs, accordions */
+  --m-d5:800ms;  /* scroll reveals */
+  --m-d6:1200ms; /* charts, counters */
+  /* colour roles, override per brand */
+  --m-accent:#4254C3;     /* the one action / selected */
+  --m-accent-soft:#E9EBF8;
+  --m-live:#13B823;       /* live / open / success */
+  --m-live-soft:#E7F8E9;
+  --m-ink:#14151A;        /* information */
+  --m-track:#E9EBF3;      /* empty tracks */
+}
+
+/* ---------- 1. reveal on scroll ----------
+   <div data-m-reveal>, variants: data-m-reveal="fade|scale|left|right"
+   delay per element: style="--m-delay:120ms". JS adds .in (Motion.reveal()). */
+[data-m-reveal]{opacity:0;transform:translateY(28px);transition:opacity var(--m-d5) var(--m-ease-out),transform var(--m-d5) var(--m-ease-out);transition-delay:var(--m-delay,0ms)}
+[data-m-reveal="fade"]{transform:none}
+[data-m-reveal="scale"]{transform:scale(.94)}
+[data-m-reveal="left"]{transform:translateX(-40px)}
+[data-m-reveal="right"]{transform:translateX(40px)}
+[data-m-reveal].in{opacity:1;transform:none}
+
+/* ---------- 2. line-by-line headline ----------
+   <h1 data-m-reveal="fade"><span class="m-line"><span>First line</span></span>
+   <span class="m-line"><span style="--m-delay:100ms">Second line</span></span></h1> */
+.m-line{display:block;overflow:hidden;padding-bottom:.06em}
+.m-line>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--m-ease-out);transition-delay:var(--m-delay,0ms)}
+.in .m-line>span,.m-line.in>span{transform:none}
+
+/* ---------- 3. title accent: a short bar draws in under a heading ---------- */
+.m-accent::after{content:"";display:block;width:36px;height:3px;border-radius:3px;background:var(--m-accent);margin:14px auto 0;transform:scaleX(0);transition:transform .8s var(--m-ease-out) .35s}
+.m-accent.m-left::after{margin-left:0}
+.m-accent.in::after{transform:scaleX(1)}
+
+/* ---------- 4. timeline fill: a thin line fills above a point ---------- */
+.m-fill{position:relative;padding-top:20px}
+.m-fill::before,.m-fill::after{content:"";position:absolute;top:0;left:0;right:16px;height:2px;border-radius:2px;background:var(--m-track)}
+.m-fill::after{background:var(--m-accent);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--m-ease-out);transition-delay:calc(var(--m-delay,0ms) + 250ms)}
+.m-fill.in::after{transform:scaleX(1)}
+
+/* ---------- 5. pop: icons or badges arrive with the spring ---------- */
+.in .m-pop,.m-pop.in{animation:m-pop .7s var(--m-ease-spring) both;animation-delay:calc(var(--m-delay,0ms) + 200ms)}
+@keyframes m-pop{from{transform:scale(.5) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- 6. highlighter: key words get a soft stroke once read ---------- */
+.m-mark{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--m-accent) 18%,transparent) 60%) no-repeat 0 0/0% 100%;transition:background-size 1.1s var(--m-ease-out) .6s}
+.in .m-mark,.m-mark.in{background-size:100% 100%}
+
+/* ---------- 7. progress line for anything that auto-advances ----------
+   Put <span class="m-progress"></span> inside the active item; JS listens for animationend. */
+.m-progress{position:absolute;left:16px;right:16px;bottom:8px;height:2px;border-radius:2px;background:var(--m-accent);opacity:0;transform:scaleX(0);transform-origin:left}
+.m-auto .on>.m-progress{opacity:.55;animation:m-progress var(--m-step,5s) linear forwards}
+.m-auto.m-hold .on>.m-progress{animation-play-state:paused}
+@keyframes m-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- 8. stagger children (cards, list rows) ---------- */
+.in>.m-stagger>*,.m-stagger.in>*{animation:m-slide .6s var(--m-ease-out) both}
+.m-stagger>*:nth-child(2){animation-delay:.08s}.m-stagger>*:nth-child(3){animation-delay:.16s}.m-stagger>*:nth-child(4){animation-delay:.24s}
+.m-stagger>*:nth-child(5){animation-delay:.32s}.m-stagger>*:nth-child(6){animation-delay:.4s}
+@keyframes m-slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.m-stagger.m-up>*{animation-name:m-rise}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- 9. message in (chat bubbles, toasts, answers) ---------- */
+.m-in{animation:m-msg .4s var(--m-ease-out) both}
+@keyframes m-msg{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- 10. live tick: a value changed ---------- */
+.m-tick{animation:m-tick .6s var(--m-ease-out)}
+@keyframes m-tick{0%{color:var(--m-live);transform:translateY(-3px)}100%{color:inherit;transform:none}}
+.m-flash-up{animation:m-flash-up .9s ease-out}.m-flash-down{animation:m-flash-down .9s ease-out}
+@keyframes m-flash-up{from{background:color-mix(in srgb,var(--m-live) 22%,transparent)}to{background:transparent}}
+@keyframes m-flash-down{from{background:rgba(235,66,66,.2)}to{background:transparent}}
+
+/* ---------- 11. spring needle / pointer: set transform from JS ---------- */
+.m-needle{transform-origin:50% 100%;transition:transform 1.1s var(--m-ease-spring)}
+
+/* ---------- 12. draw a line (sparklines, underlines, curves) ----------
+   <path class="m-draw" pathLength="1"> inside an element that gets .in */
+.m-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--m-ease-out)}
+.in .m-draw,.m-draw.in{stroke-dashoffset:0}
+
+/* ---------- 13. live dot ---------- */
+.m-live{width:7px;height:7px;border-radius:50%;background:var(--m-live);color:var(--m-live);display:inline-block}
+
+/* ---------- 14. typing indicator ---------- */
+.m-typing{display:inline-flex;gap:4px;padding:12px 14px}
+.m-typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+
+/* ---------- 15. marquee (only runs when content overflows; see Motion.marquee) ---------- */
+.m-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.m-marquee>.m-track{display:flex;width:max-content}
+.m-marquee:hover>.m-track{animation-play-state:paused}
+
+/* ---------- 16. hover: links and arrows only (never move primary buttons) ---------- */
+.m-arrow{display:inline-block;transition:transform var(--m-d3) var(--m-ease-spring)}
+a:hover .m-arrow,button:hover .m-arrow{transform:translateX(4px)}
+.m-underline{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1.5px;transition:background-size var(--m-d4) var(--m-ease-out)}
+.m-underline:hover{background-size:100% 1.5px}
+
+/* ---------- loops: only when motion is welcome ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .m-float{animation:m-float 8s ease-in-out infinite}
+  @keyframes m-float{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+  .m-live{animation:m-pulse 1.6s infinite}
+  @keyframes m-pulse{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .m-ripple{position:relative}
+  .m-ripple::before{content:"";position:absolute;inset:0;border-radius:inherit;animation:m-ripple 2.6s ease-out infinite;animation-delay:var(--m-delay,0s)}
+  @keyframes m-ripple{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+  .m-kenburns{animation:m-kb 20s ease-in-out infinite alternate}
+  @keyframes m-kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+  .m-typing i{animation:m-type 1.2s ease-in-out infinite}
+  .m-typing i:nth-child(2){animation-delay:.15s}.m-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes m-type{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+  .m-marquee>.m-track.run{animation:m-marquee var(--m-dur,40s) linear infinite}
+  @keyframes m-marquee{to{transform:translateX(-50%)}}
+  /* motifs: tiny looping icons that say "this is alive" */
+  .m-eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+  .m-eq i{width:5px;border-radius:2px;background:var(--m-accent);transform-origin:bottom;animation:m-eq 2.8s ease-in-out infinite}
+  .m-eq i:nth-child(1){height:45%}.m-eq i:nth-child(2){height:80%;animation-delay:-.7s}.m-eq i:nth-child(3){height:60%;animation-delay:-1.4s}.m-eq i:nth-child(4){height:95%;animation-delay:-2.1s}
+  @keyframes m-eq{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+  .m-breathe{animation:m-breathe 3s ease-in-out infinite}
+  @keyframes m-breathe{0%,100%{transform:scale(.8)}50%{transform:scale(1.08)}}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-m-reveal]{opacity:1;transform:none;transition:none}
+  .m-line>span{transform:none;transition:none}
+  .m-accent::after,.m-fill::after{transform:none;transition:none}
+  .m-mark{background-size:100% 100%;transition:none}
+  .m-draw{stroke-dashoffset:0;transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

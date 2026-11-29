@@ -1,5 +1,4 @@
-/* Musterbetrieb Elektro – kleines Verhalten für alle Seiten.
-   Keine Abhängigkeiten. Formulare sind Demo und senden nichts. */
+/* klarseite – kleines Verhalten für alle Seiten. Keine Abhängigkeiten außer Motion (lokal). */
 (function () {
   var toggle = document.querySelector('.menu-toggle');
   var overlay = document.getElementById('menu-overlay');
@@ -34,7 +33,7 @@
   if (pre) {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
-    try { seen = sessionStorage.getItem('musterbetrieb-intro') === '1'; } catch (err) {}
+    try { seen = sessionStorage.getItem('klarseite-intro') === '1'; } catch (err) {}
     if (reduce || seen) {
       pre.classList.add('is-gone');
     } else {
@@ -47,22 +46,10 @@
         if (p < 1) { requestAnimationFrame(step); return; }
         pre.classList.add('is-done');
         setTimeout(function () { pre.classList.add('is-gone'); }, 950);
-        try { sessionStorage.setItem('musterbetrieb-intro', '1'); } catch (err) {}
+        try { sessionStorage.setItem('klarseite-intro', '1'); } catch (err) {}
       };
       requestAnimationFrame(step);
     }
-  }
-
-  var form = document.getElementById('contact-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = document.getElementById('form-status');
-      if (status) {
-        status.textContent = 'Demo: Diese Anfrage wird auf der echten Website versendet. Hier wird nichts übertragen.';
-      }
-      form.reset();
-    });
   }
 
   if (window.Motion) {

@@ -1,0 +1,196 @@
+/* Musterbetrieb Elektro – gemeinsame Gestaltung aller Seiten.
+   Farbrollen des Motion-Skills werden auf die Markenfarben umgestellt. */
+
+:root {
+  --marine: #0b1626;
+  --tiefsee: #13233b;
+  --linie: #2a3f60;
+  --text: #e8eef7;
+  --gedaempft: #9fb0c8;
+  --strom: #3d9bff;
+  --strom-hover: #6db4ff;
+  --radius: 4px;
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+
+  /* Farbrollen für motion.css */
+  --m-accent: #3d9bff;
+  --m-accent-soft: #13233b;
+  --m-live: #5fd38d;
+  --m-ink: #e8eef7;
+  --m-track: #2a3f60;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--marine);
+  color: var(--text);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+a { color: var(--strom); }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--strom); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: 12px; top: -48px; background: var(--strom); color: var(--marine); padding: 10px 14px; z-index: 100; text-decoration: none; font-weight: 600; }
+.skip:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.demo-bar { background: #1f2c12; color: #e8f3c9; font-size: .875rem; text-align: center; padding: 8px var(--gutter); }
+
+/* Kopfzeile */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--marine); border-bottom: 1px solid var(--linie); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+.brand { font-stretch: 125%; font-weight: 800; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: .02em; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--strom); color: var(--marine); font-weight: 700; text-decoration: none; border-radius: var(--radius); transition: background .2s; }
+.nav-cta:hover { background: var(--strom-hover); }
+.menu-toggle { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 16px; background: transparent; border: 1px solid var(--linie); color: var(--text); border-radius: var(--radius); font: inherit; cursor: pointer; transition: border-color .2s; }
+.menu-toggle:hover { border-color: var(--strom); }
+
+/* Schaltflächen */
+.btn-primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--strom); color: var(--marine); font-weight: 700; text-decoration: none; border: 0; border-radius: var(--radius); font: inherit; cursor: pointer; transition: background .2s; }
+.btn-primary:hover { background: var(--strom-hover); }
+.btn-line { display: inline-flex; align-items: center; min-height: 48px; color: var(--text); text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--text); padding-bottom: 2px; }
+.btn-line:hover { border-bottom-color: var(--strom); color: var(--strom); }
+
+/* Seitenkopf (Unterseiten) */
+.page-head { padding: clamp(56px, 8vw, 96px) 0 clamp(32px, 5vw, 56px); }
+.page-head h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.06; margin: 0 0 18px; letter-spacing: -.01em; }
+.lead { font-size: 1.2rem; color: var(--gedaempft); max-width: 40em; margin: 0; }
+
+/* Start-Hero */
+.hero { padding: clamp(64px, 10vw, 120px) 0 clamp(56px, 8vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -.01em; margin: 0 0 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 36px; }
+
+/* Messlinie */
+.measure { margin: 0; border-left: 1px solid var(--linie); padding: 8px 0 8px 28px; }
+.measure svg { width: 100%; height: auto; }
+.measure .trace { fill: none; stroke: var(--strom); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: trace 1.8s cubic-bezier(.2,.7,.2,1) .25s forwards; }
+.measure .grid-line { stroke: var(--linie); stroke-width: 1; }
+.measure .mark { fill: var(--strom); }
+.measure figcaption { margin-top: 12px; font-size: .9rem; color: var(--gedaempft); }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+
+/* Abschnitte */
+section.block { padding: clamp(64px, 9vw, 112px) 0; border-top: 1px solid var(--linie); }
+.section-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+h2 { font-stretch: 125%; font-weight: 800; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.1; margin: 0; letter-spacing: -.005em; }
+h3 { font-stretch: 112%; font-weight: 700; font-size: 1.3rem; line-height: 1.2; margin: 0 0 10px; }
+.intro { color: var(--gedaempft); margin: 0; max-width: 40em; }
+.muted { color: var(--gedaempft); }
+.prose { max-width: 66ch; }
+.prose p { color: var(--gedaempft); }
+
+/* Service-Karten */
+.services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.service { background: var(--tiefsee); border: 1px solid var(--linie); border-top: 3px solid transparent; border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 14px; transition: border-top-color .25s, background .25s; }
+.service:hover, .service:focus-within { border-top-color: var(--strom); background: #162b48; }
+.service p { margin: 0; color: var(--gedaempft); }
+.service dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: .95rem; }
+.service dt { color: var(--gedaempft); }
+.service dd { margin: 0; }
+.service .more { margin-top: auto; align-self: flex-start; color: var(--strom); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Liste mit Leitung */
+.lines { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--strom); }
+.lines li { position: relative; padding: 24px 0 24px 32px; border-bottom: 1px solid var(--linie); }
+.lines li::before { content: ""; position: absolute; left: -7px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: var(--marine); border: 2px solid var(--strom); }
+.lines p { margin: 0; color: var(--gedaempft); }
+
+/* Ablauf: echte Reihenfolge, daher nummeriert */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding-top: 24px; }
+.steps .m-pop { font-stretch: 125%; font-weight: 800; font-size: 1.8rem; line-height: 1; color: var(--strom); align-self: start; }
+.steps p { margin: 0; color: var(--gedaempft); }
+
+/* Platzhalter */
+.placeholder { border: 1px dashed var(--linie); border-radius: var(--radius); padding: 28px; color: var(--gedaempft); background: var(--tiefsee); }
+.photo-slot { aspect-ratio: 4 / 3; background: var(--tiefsee); border: 1px dashed var(--linie); border-radius: var(--radius); display: grid; place-items: center; color: var(--gedaempft); font-size: .9rem; }
+
+/* Zwei Spalten für Über uns, Kontakt */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.facts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--linie); }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--linie); }
+.facts span:first-child { color: var(--gedaempft); }
+
+/* Kontakt */
+.contact-info address { font-style: normal; line-height: 1.9; margin-top: 24px; }
+form { display: grid; gap: 20px; }
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field input, .field select, .field textarea { font: inherit; color: var(--text); background: var(--tiefsee); border: 1px solid var(--linie); border-radius: var(--radius); padding: 12px 14px; min-height: 48px; width: 100%; }
+.field textarea { min-height: 128px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--strom); outline-offset: 1px; border-color: var(--strom); }
+.hint { font-size: .85rem; color: var(--gedaempft); }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; color: var(--gedaempft); }
+.consent input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--strom); }
+.form-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.form-status { font-size: .9rem; color: var(--gedaempft); margin: 0; }
+
+/* Rechtstexte */
+.legal h2 { font-size: 1.4rem; margin: 40px 0 12px; }
+.legal p { color: var(--gedaempft); }
+
+/* Fußzeile */
+footer.site-footer { border-top: 1px solid var(--linie); padding: 40px 0; font-size: .9rem; color: var(--gedaempft); }
+footer.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+footer.site-footer a { color: var(--text); }
+
+/* Bereiche */
+@media (max-width: 1000px) {
+  .hero-grid, .section-head, .two-col { grid-template-columns: 1fr; gap: 36px; }
+  .measure { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 760px) {
+  .nav-cta { display: none; }
+  .services { grid-template-columns: 1fr; }
+}
+
+/* Menü-Overlay: öffnet aus der Ecke, Links gleiten nacheinander ein */
+.menu-overlay { position: fixed; inset: 0; z-index: 60; background: var(--marine); clip-path: circle(0px at 100% 0); visibility: hidden; transition: clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s linear .7s; }
+.menu-overlay.is-open { clip-path: circle(150% at 100% 0); visibility: visible; transition: clip-path .7s cubic-bezier(.7,0,.2,1), visibility 0s; }
+.mo-inner { height: 100%; display: flex; flex-direction: column; }
+.mo-head { height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--linie); }
+.mo-links { list-style: none; margin: auto 0; padding: 0; }
+.mo-links li { overflow: hidden; border-bottom: 1px solid var(--linie); }
+.mo-links a { display: block; padding: 12px 0 16px; font-stretch: 125%; font-weight: 800; font-size: clamp(2.2rem, 7vw, 5rem); line-height: 1.1; color: var(--text); text-decoration: none; transform: translateY(110%); transition: transform .5s cubic-bezier(.2,.7,.2,1), color .2s; }
+.menu-overlay.is-open .mo-links a { transform: none; transition: transform .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), color .2s; }
+.mo-links a:hover, .mo-links a[aria-current="page"] { color: var(--strom); }
+.mo-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0 32px; color: var(--gedaempft); font-size: .95rem; }
+
+/* Eröffnungszähler (nur Startseite, einmal pro Sitzung) */
+.preloader { position: fixed; inset: 0; z-index: 200; background: var(--marine); display: flex; flex-direction: column; justify-content: space-between; padding: 24px var(--gutter); clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1); }
+.preloader.is-done { clip-path: inset(0 0 100% 0); }
+.preloader.is-gone { display: none; }
+.pl-label { font-stretch: 125%; font-weight: 800; font-size: 1.05rem; color: var(--gedaempft); }
+.pl-count { align-self: flex-end; font-stretch: 125%; font-weight: 800; font-size: clamp(5rem, 22vw, 14rem); line-height: .85; font-variant-numeric: tabular-nums; color: var(--text); }
+
+/* Überarbeitung: Kopfbereich, Leistungsliste, Referenzen */
+.section-head { display: block; }
+.section-head .intro { margin-top: 16px; }
+.services { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--linie); }
+.service { background: transparent; border: 0; border-bottom: 1px solid var(--linie); border-radius: 0; padding: 32px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 48px; align-items: start; }
+.service:hover, .service:focus-within { background: transparent; }
+.service:hover h3 { color: var(--strom); }
+.service h3 { grid-column: 1; grid-row: 1; margin: 0; transition: color .2s; }
+.service p { grid-column: 2; grid-row: 1; }
+.service dl { grid-column: 1; grid-row: 2; margin: 0; }
+.service .more { grid-column: 2; grid-row: 2; margin-top: 0; }
+.ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 760px) {
+  .service { display: block; padding: 28px 0; }
+  .service p, .service .more { margin-top: 10px; }
+  .ref-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .measure .trace { stroke-dashoffset: 0; }
+}

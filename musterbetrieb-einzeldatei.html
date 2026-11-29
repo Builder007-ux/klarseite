@@ -337,6 +337,24 @@ footer.site-footer a { color: var(--text); }
 .pl-label { font-stretch: 125%; font-weight: 800; font-size: 1.05rem; color: var(--gedaempft); }
 .pl-count { align-self: flex-end; font-stretch: 125%; font-weight: 800; font-size: clamp(5rem, 22vw, 14rem); line-height: .85; font-variant-numeric: tabular-nums; color: var(--text); }
 
+/* Überarbeitung: Kopfbereich, Leistungsliste, Referenzen */
+.section-head { display: block; }
+.section-head .intro { margin-top: 16px; }
+.services { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--linie); }
+.service { background: transparent; border: 0; border-bottom: 1px solid var(--linie); border-radius: 0; padding: 32px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 48px; align-items: start; }
+.service:hover, .service:focus-within { background: transparent; }
+.service:hover h3 { color: var(--strom); }
+.service h3 { grid-column: 1; grid-row: 1; margin: 0; transition: color .2s; }
+.service p { grid-column: 2; grid-row: 1; }
+.service dl { grid-column: 1; grid-row: 2; margin: 0; }
+.service .more { grid-column: 2; grid-row: 2; margin-top: 0; }
+.ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 760px) {
+  .service { display: block; padding: 28px 0; }
+  .service p, .service .more { margin-top: 10px; }
+  .ref-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -382,8 +400,9 @@ footer.site-footer a { color: var(--text); }
       <div class="wrap hero-grid">
         <div data-m-reveal="fade">
           <h1>
-            <span class="m-line"><span>Elektrik, die sauber gemessen</span></span>
-            <span class="m-line"><span style="--m-delay:100ms">und dokumentiert ist.</span></span>
+            <span class="m-line"><span>Elektrik, die sauber</span></span>
+            <span class="m-line"><span style="--m-delay:100ms">gemessen und</span></span>
+            <span class="m-line"><span style="--m-delay:200ms">dokumentiert ist.</span></span>
           </h1>
           <p class="lead">Installation, Reparatur, Smart Home und Prüfung für Wohnungen, Häuser und Betriebe. Wir <b class="m-mark">messen, bevor wir reparieren</b>, und erklären danach, was gemacht wurde.</p>
           <div class="actions">
@@ -465,9 +484,12 @@ footer.site-footer a { color: var(--text); }
           <h2 id="h-referenzen">Referenzen</h2>
           <p class="intro">Hier erscheinen echte Projekte, sobald der Betrieb sie freigibt.</p>
         </div>
-        <div class="placeholder" data-m-reveal>
-          Platzhalter: Projektbeispiele mit Foto, Leistung und Ort, nur mit Einwilligung der Auftraggeber. Bis dahin zeigt die Seite keine Projekte.
+        <div class="ref-grid" data-m-reveal>
+          <div class="photo-slot">Projektfoto folgt</div>
+          <div class="photo-slot">Projektfoto folgt</div>
+          <div class="photo-slot">Projektfoto folgt</div>
         </div>
+        <p class="hint" style="margin-top:16px">Projekte erscheinen erst mit schriftlicher Zustimmung der Auftraggeber.</p>
       </div>
     </section>
 
@@ -476,7 +498,7 @@ footer.site-footer a { color: var(--text); }
         <h2 id="h-cta">Haben Sie einen Termin im Kopf?</h2>
         <div>
           <p class="intro">Schreiben Sie kurz, was ansteht. Wir antworten mit einem Vorschlag, wann wir kommen können.</p>
-          <div class="actions" style="margin-top:24px"><a class="btn-primary" href="#seite-kontakt">Zur Anfrage</a></div>
+          <div class="actions" style="margin-top:24px"><a class="btn-primary" href="#seite-kontakt">Termin anfragen</a></div>
         </div>
       </div>
     </section>
